@@ -31,7 +31,7 @@ public record GojoActionPacket(String action) {
                 GojoNetwork.sync(player);
             }
             case "blue" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 18)) return;
+                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.BLUE_COST.get())) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.BLUE_COOLDOWN_TICKS.get());
                 GojoNetwork.vfx(player, "blue");
                 Vec3 center = player.position().add(player.getLookAngle().scale(5.0));
@@ -44,7 +44,7 @@ public record GojoActionPacket(String action) {
                 }
             }
             case "red" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 22)) return;
+                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.RED_COST.get())) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.RED_COOLDOWN_TICKS.get());
                 GojoNetwork.vfx(player, "red");
                 Vec3 center = player.position().add(player.getLookAngle().scale(4.0));
@@ -53,35 +53,18 @@ public record GojoActionPacket(String action) {
                         entity -> entity != player && entity.isAlive())) {
                     Vec3 away = target.position().subtract(player.position()).normalize().scale(2.6);
                     target.push(away.x, 0.9, away.z);
-                    target.hurt(player.damageSources().playerAttack(player), 8.0F);
+                    target.hurt(player.damageSources().playerAttack(player), GojoConfig.RED_DAMAGE.get().floatValue());
                     target.hurtMarked = true;
                 }
             }
             case "purple" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 55)) return;
+                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.PURPLE_COST.get())) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.PURPLE_COOLDOWN_TICKS.get());
-                GojoNetwork.vfx(player, "purple");
-                Vec3 start = player.getEyePosition();
-                Vec3 direction = player.getLookAngle().normalize();
-                for (int step = 1; step <= 24; step++) {
-                    Vec3 point = start.add(direction.scale(step * 1.35));
-                    AABB area = new AABB(point, point).inflate(1.8);
-                    for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
-                            entity -> entity != player && entity.isAlive())) {
-                        target.hurt(player.damageSources().playerAttack(player), 24.0F);
-                        target.push(direction.x * 1.8, direction.y * 1.8 + 0.25, direction.z * 1.8);
-                        target.hurtMarked = true;
-                    }
-                    BlockPos block = BlockPos.containing(point);
-                    var state = player.level().getBlockState(block);
-                    if (!state.isAir() && state.getDestroySpeed(player.level(), block) >= 0
-                            && !state.getBlock().defaultBlockState().is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
-                        player.level().destroyBlock(block, false, player);
-                    }
-                }
+                player.getPersistentData().putInt("GojoPurpleCharge", 36);
+                GojoNetwork.vfx(player, "purple_charge");
             }
             case "domain" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 75)) return;
+                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.DOMAIN_COST.get())) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.DOMAIN_COOLDOWN_TICKS.get());
                 GojoNetwork.vfx(player, "domain");
                 AABB area = player.getBoundingBox().inflate(12.0);
@@ -126,6 +109,31 @@ public record GojoActionPacket(String action) {
                 player.hurtMarked = true;
             }
             default -> GojoMod.LOGGER.warn("Rejected unknown Gojo action: {}", action);
+        }
+        GojoNetwork.sync(player);
+    }
+
+    public static void releasePurple(ServerPlayer player) {
+        GojoNetwork.vfx(player, "purple");
+        Vec3 start = player.getEyePosition();
+        Vec3 direction = player.getLookAngle().normalize();
+        for (int step = 1; step <= 28; step++) {
+            Vec3 point = start.add(direction.scale(step * 1.25));
+            AABB area = new AABB(point, point).inflate(2.1);
+            for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
+                    entity -> entity != player && entity.isAlive())) {
+                target.hurt(player.damageSources().playerAttack(player), GojoConfig.PURPLE_DAMAGE.get().floatValue());
+                target.push(direction.x * 2.1, direction.y * 2.1 + 0.3, direction.z * 2.1);
+                target.hurtMarked = true;
+            }
+            BlockPos block = BlockPos.containing(point);
+            var state = player.level().getBlockState(block);
+            if (!state.isAir() && state.getDestroySpeed(player.level(), block) >= 0
+                    && !state.is(net.minecraft.world.level.block.Blocks.BEDROCK)
+                    && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL)
+                    && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME)) {
+                player.level().destroyBlock(block, false, player);
+            }
         }
         GojoNetwork.sync(player);
     }
