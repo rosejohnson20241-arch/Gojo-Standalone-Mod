@@ -1,18 +1,31 @@
 # Gojo: Limitless — Standalone Minecraft Mod
 
-A new, standalone Satoru Gojo techniques mod for **Minecraft 1.20.1 Forge 47.2.0**. It is developed independently in this repository and does not depend on the older Gojo project.
+A standalone Satoru Gojo-inspired techniques mod for **Minecraft 1.20.1 / Forge 47.2.0 / Java 17**. This is a separate project; it does not depend on the older Gojo mod repository.
 
-## Current gameplay
+## Included
 
-- Cursed-energy resource with passive regeneration and Infinity upkeep.
-- Infinity toggle, melee damage interception, and nearby projectile deflection.
-- Blue attraction, Red repulsion, Hollow Purple's damaging/destructive path, and Unlimited Void area control.
-- High-speed dash, Blue-step teleport, and short air-hang.
-- Configurable energy and technique cooldown values in the Forge common config.
-- In-world training target: use `/gojo dummy` (requires permission level 2).
-- Cursed-energy / Infinity HUD and keybinds.
+- Cursed-energy meter with passive regeneration, Infinity upkeep, and a live HUD.
+- Infinity toggle, incoming-hit protection, and nearby projectile deflection.
+- Blue attraction field and Red repulsion blast.
+- Hollow Purple with a 36-tick charge-up, beam damage, knockback, and block destruction.
+- Unlimited Void area control with slowness, blindness, and weakness.
+- High-speed dash, Blue-Step teleport, and short air-hang.
+- Custom-rendered geometric energy effects for Blue, Red, Purple, Domain, Infinity, dash, and air-hang. These are rendered as custom geometry rather than vanilla particle spam.
+- Optional Gojo player appearance overlay: spiky white hair silhouette, blindfold or Six Eyes sunglasses, and cyan eye highlights.
+- Configurable energy maximum, regeneration, Infinity drain, technique costs, damage, and cooldowns.
+- Training target command for testing.
 
-## Controls
+## Commands
+
+| Command | Result |
+| --- | --- |
+| `/gojo awaken` | Enable Gojo hair, blindfold, and appearance |
+| `/gojo blindfold` | Toggle blindfold / sunglasses |
+| `/gojo shades` | Equip Six Eyes sunglasses |
+| `/gojo restore` | Disable Gojo appearance |
+| `/gojo dummy` | Spawn a training dummy (permission level 2) |
+
+## Technique keybinds
 
 | Key | Technique |
 | --- | --- |
@@ -22,21 +35,25 @@ A new, standalone Satoru Gojo techniques mod for **Minecraft 1.20.1 Forge 47.2.0
 | K | Hollow Purple |
 | L | Unlimited Void |
 | V | High-speed dash |
-| B | Blue-step teleport |
+| B | Blue-Step teleport |
 | N | Air hang |
 
-Controls can be changed in Minecraft's Controls menu under **Gojo Techniques**.
+Keybinds are configurable in Minecraft Controls under **Gojo Techniques**.
+
+## Configuration
+
+After the first launch, edit `config/gojo_limitless-common.toml`. It contains the cursed-energy maximum, passive regeneration, Infinity drain, technique costs, damage values, and cooldowns (in ticks).
 
 ## Build
 
-Requires Java 17 and Gradle 8.8 (or compatible Gradle 8.x).
+Requires Java 17 and Gradle 8.8.
 
 ```sh
 gradle build
 ```
 
-The jar is produced in `build/libs/`. GitHub Actions builds the project on pushes and uploads the jar as a workflow artifact when the build succeeds.
+The mod jar is written to `build/libs/`. GitHub Actions builds on every push and uploads the jar as the `gojo-limitless-mod` workflow artifact.
 
-## Development status
+## Release notes
 
-This is an active standalone implementation. The gameplay/networking foundation and HUD are present, but the custom Gojo player model, hair/uniform textures, Six Eyes shader, cinematic camera sequences, custom geometry VFX, sound assets, and in-game balance/compatibility testing are not yet complete. The project should not be treated as a finished release until those milestones and a successful build are verified.
+The core gameplay systems, networking, HUD, custom geometry effects, and optional appearance overlay are implemented. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
