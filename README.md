@@ -10,7 +10,7 @@ A standalone Satoru Gojo-inspired techniques mod for **Minecraft 1.20.1 / Forge 
 - Hollow Purple with a 36-tick charge-up, beam damage, knockback, and block destruction.
 - Unlimited Void area control with slowness, blindness, and weakness.
 - High-speed dash, Blue-Step teleport, and short air-hang.
-- Custom-rendered geometric energy effects for Blue, Red, Purple, Domain, Infinity, dash, and air-hang. These are rendered as custom geometry rather than vanilla particle spam.
+- Custom-rendered geometric energy effects for Blue, Red, Purple, Domain, Infinity, dash, and air-hang. Major techniques now emit animated, deterministic prism-like energy/debris shards and layered domain rings using custom geometry rather than vanilla particle spam.
 - Optional Gojo player appearance overlay: spiky white hair silhouette, blindfold or Six Eyes sunglasses, and cyan eye highlights.
 - Configurable energy maximum, regeneration, Infinity drain, technique costs, damage, and cooldowns.
 - Training target command for testing.
@@ -42,7 +42,7 @@ Keybinds are configurable in Minecraft Controls under **Gojo Techniques**.
 
 ## Configuration
 
-After the first launch, edit `config/gojo_limitless-common.toml`. It contains the cursed-energy maximum, passive regeneration, Infinity drain, technique costs (including dash, Blue-Step, air-hang, and Infinity hit protection), damage values, and cooldowns (in ticks).
+After the first launch, edit `config/gojo_limitless-common.toml`. It contains the cursed-energy maximum, passive regeneration, Infinity drain, technique costs (including dash, Blue-Step, air-hang, and Infinity hit protection), damage values, and cooldowns (in ticks), including the air-hang cooldown.
 
 ## Build
 
@@ -56,4 +56,4 @@ The mod jar is written to `build/libs/`. GitHub Actions builds on every push and
 
 ## Release notes
 
-The core gameplay systems, networking, HUD, custom geometry effects, and optional appearance overlay are implemented. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
+The core gameplay systems, networking, HUD, custom geometry effects, animated energy shards, and optional appearance overlay are implemented. Appearance flags and technique state persist through player respawn. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
