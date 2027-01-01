@@ -55,6 +55,7 @@ public final class GojoVfx {
         return switch (type) {
             case "domain" -> 90;
             case "purple" -> 42;
+            case "purple_charge" -> 40;
             case "blue", "red" -> 32;
             default -> 18;
         };
