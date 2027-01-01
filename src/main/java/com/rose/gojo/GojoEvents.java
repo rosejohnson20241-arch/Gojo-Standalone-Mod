@@ -62,16 +62,25 @@ public final class GojoEvents {
     @SubscribeEvent
     public static void onProjectileImpact(ProjectileImpactEvent event) {
         Projectile projectile = event.getProjectile();
+        if (projectile.getPersistentData().getBoolean("GojoInfinityDeflected")) return;
         var nearby = projectile.level().getEntitiesOfClass(ServerPlayer.class,
                 projectile.getBoundingBox().inflate(2.0),
-                player -> GojoPlayerState.infinityActive(player));
+                player -> GojoPlayerState.infinityActive(player)
+                        && projectile.getOwner() != player);
         if (nearby.isEmpty()) return;
-        ServerPlayer defender = nearby.get(0);
+        // Deflect toward the closest active Infinity user, avoiding arbitrary
+        // selection when multiple players are standing beside the projectile.
+        ServerPlayer defender = nearby.stream()
+                .min(java.util.Comparator.comparingDouble(player ->
+                        player.distanceToSqr(projectile)))
+                .orElse(null);
+        if (defender == null) return;
         if (!GojoPlayerState.spend(defender, 1.0)) {
             GojoPlayerState.setInfinity(defender, false);
             GojoNetwork.sync(defender);
             return;
         }
+        projectile.getPersistentData().putBoolean("GojoInfinityDeflected", true);
         projectile.setDeltaMovement(projectile.getDeltaMovement().scale(-1.25));
         projectile.setOwner(defender);
         projectile.hurtMarked = true;
