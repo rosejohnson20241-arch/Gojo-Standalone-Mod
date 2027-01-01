@@ -11,8 +11,9 @@ A standalone Satoru Gojo-inspired techniques mod for **Minecraft 1.20.1 / Forge 
 - Unlimited Void area control with slowness, blindness, and weakness.
 - High-speed dash, Blue-Step teleport, and short air-hang.
 - Custom-rendered geometric energy effects for Blue, Red, Purple, Domain, Infinity, dash, and air-hang. Major techniques now emit animated, deterministic prism-like energy/debris shards and layered domain rings using custom geometry rather than vanilla particle spam.
-- Optional Gojo player appearance overlay: spiky white hair silhouette, blindfold or Six Eyes sunglasses, and cyan eye highlights.
-- Configurable energy maximum, regeneration, Infinity drain, technique costs, damage, and cooldowns.
+- Optional Gojo player appearance overlay: spiky white hair silhouette, blindfold or Six Eyes sunglasses, and cyan eye highlights. Appearance state is synchronized to nearby clients so other players can see it in multiplayer.
+- Short screen-space impact flashes for Blue, Red, Hollow Purple, and Unlimited Void, layered over the world-space energy geometry.
+- Configurable energy maximum, regeneration, Infinity drain, technique costs, damage, cooldowns, and Hollow Purple block destruction.
 - Training target command for testing.
 
 ## Commands
@@ -56,4 +57,4 @@ The mod jar is written to `build/libs/`. GitHub Actions builds on every push and
 
 ## Release notes
 
-The core gameplay systems, networking, HUD, custom geometry effects, animated energy shards, and optional appearance overlay are implemented. Appearance flags and technique state persist through player respawn. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
+The core gameplay systems, networking, HUD, custom geometry effects, animated energy shards, technique impact flashes, multiplayer appearance synchronization, and optional appearance overlay are implemented. Appearance flags and technique state persist through player respawn. Blue now pulls toward its focal point, Red pushes away from its focal point, and Blue-Step does not consume energy if no safe landing position exists. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
