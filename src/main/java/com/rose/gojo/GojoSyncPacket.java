@@ -1,0 +1,27 @@
+package com.rose.gojo;
+
+import com.rose.gojo.client.GojoClientState;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.network.NetworkEvent;
+
+import java.util.function.Supplier;
+
+public record GojoSyncPacket(double energy, boolean infinity) {
+    public static void encode(GojoSyncPacket packet, FriendlyByteBuf buffer) {
+        buffer.writeDouble(packet.energy);
+        buffer.writeBoolean(packet.infinity);
+    }
+
+    public static GojoSyncPacket decode(FriendlyByteBuf buffer) {
+        return new GojoSyncPacket(buffer.readDouble(), buffer.readBoolean());
+    }
+
+    public static void handle(GojoSyncPacket packet, Supplier<NetworkEvent.Context> supplier) {
+        NetworkEvent.Context context = supplier.get();
+        context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                () -> () -> GojoClientState.update(packet.energy, packet.infinity)));
+        context.setPacketHandled(true);
+    }
+}
