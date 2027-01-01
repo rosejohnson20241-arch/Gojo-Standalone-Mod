@@ -104,6 +104,7 @@ public final class GojoVfx {
                 ring(out,m,n,center,radius,1.0,0.16,0.12,1.0f);
                 ringTilt(out,m,n,center,radius*0.8,t*0.16,1.0,0.38,0.12,0.95f);
                 spokes(out,m,n,center,radius,1.0,0.18,0.1);
+                debris(out,m,n,center,t,1.0,0.22,0.12,18,0.85);
             }
             case "purple_charge" -> {
                 Vec3 center=e.position.add(0,1.1,0);
@@ -120,12 +121,15 @@ public final class GojoVfx {
                 line(out,m,n,start.add(0.18,0,0),end.add(0.18,0,0),0.9,0.7,1.0,0.85f);
                 line(out,m,n,start.add(-0.18,0,0),end.add(-0.18,0,0),0.45,0.2,1.0,0.85f);
                 ring(out,m,n,start.add(e.direction.scale(Math.min(26,t*0.7))),0.9,0.75,0.35,1.0,1.0f);
+                debris(out,m,n,start.add(e.direction.scale(Math.min(24,t*0.65))),t,0.72,0.48,1.0,26,1.15);
             }
             case "domain" -> {
                 double radius=2.0+Math.min(1.0,t/24.0)*10.0;
                 Vec3 center=e.position.add(0,1.0,0);
                 sphere(out,m,n,center,radius,0.2,0.05,0.38,0.85f);
                 ring(out,m,n,center,radius,0.4,0.08,0.65,0.95f);
+                ringTilt(out,m,n,center,radius*0.72,t*0.035,0.65,0.35,1.0,0.7f);
+                debris(out,m,n,center,t,0.7,0.25,1.0,20,0.75);
             }
             case "dash", "step" -> {
                 Vec3 start=e.position.add(0,0.8,0);
@@ -181,6 +185,33 @@ public final class GojoVfx {
         for(int i=0;i<16;i++){
             double a=i*Math.PI*2/16;
             line(out,m,n,c,c.add(Math.cos(a)*radius,Math.sin(a)*radius,0),r,g,b,0.8f);
+        }
+    }
+
+    // Deterministic custom-rendered debris shards; no vanilla particle entities are spawned.
+    private static void debris(VertexConsumer out, Matrix4f m, Matrix3f n, Vec3 center,
+                               double age, double red, double green, double blue,
+                               int count, double speed) {
+        for (int i = 0; i < count; i++) {
+            double seed = i * 2.399963229728653;
+            double vertical = Math.sin(i * 1.731 + 0.4) * 0.82;
+            Vec3 direction = new Vec3(Math.cos(seed), vertical, Math.sin(seed)).normalize();
+            double travel = 0.18 + (i % 7) * 0.105 + age * speed * (0.72 + (i % 5) * 0.09);
+            Vec3 tip = center.add(direction.scale(travel));
+            Vec3 side = direction.cross(new Vec3(0, 1, 0));
+            if (side.lengthSqr() < 0.001) side = direction.cross(new Vec3(1, 0, 0));
+            side = side.normalize().scale(0.055 + (i % 4) * 0.018);
+            Vec3 up = direction.cross(side).normalize().scale(0.045 + (i % 3) * 0.014);
+            Vec3 base = tip.subtract(direction.scale(0.12 + (i % 4) * 0.025));
+            Vec3 a = base.add(side);
+            Vec3 b = base.subtract(side);
+            Vec3 c = base.add(up);
+            line(out,m,n,a,tip,red,green,blue,0.95f);
+            line(out,m,n,b,tip,red,green,blue,0.9f);
+            line(out,m,n,c,tip,Math.min(1.0,red+0.12),Math.min(1.0,green+0.12),
+                    Math.min(1.0,blue+0.12),0.85f);
+            line(out,m,n,a,b,red*0.8,green*0.8,blue*0.9,0.7f);
+            line(out,m,n,b,c,red*0.8,green*0.8,blue*0.9,0.7f);
         }
     }
 
