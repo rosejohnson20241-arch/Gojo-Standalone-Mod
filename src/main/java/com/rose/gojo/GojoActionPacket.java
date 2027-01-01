@@ -38,7 +38,7 @@ public record GojoActionPacket(String action) {
                 AABB area = new AABB(center, center).inflate(6.0);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
                         entity -> entity != player && entity.isAlive())) {
-                    Vec3 pull = player.position().subtract(target.position()).normalize().scale(1.15);
+                    Vec3 pull = center.subtract(target.position()).normalize().scale(1.35);
                     target.push(pull.x, pull.y + 0.15, pull.z);
                     target.hurtMarked = true;
                 }
@@ -51,7 +51,7 @@ public record GojoActionPacket(String action) {
                 AABB area = new AABB(center, center).inflate(4.5);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
                         entity -> entity != player && entity.isAlive())) {
-                    Vec3 away = target.position().subtract(player.position()).normalize().scale(2.6);
+                    Vec3 away = target.position().subtract(center).normalize().scale(2.6);
                     target.push(away.x, 0.9, away.z);
                     target.hurt(player.damageSources().playerAttack(player), GojoConfig.RED_DAMAGE.get().floatValue());
                     target.hurtMarked = true;
@@ -87,19 +87,22 @@ public record GojoActionPacket(String action) {
                 player.hurtMarked = true;
             }
             case "step" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.STEP_COST.get())) return;
-                GojoPlayerState.cooldown(player, action, GojoConfig.STEP_COOLDOWN_TICKS.get());
-                GojoNetwork.vfx(player, "step");
+                if (!GojoPlayerState.ready(player, action)) return;
                 Vec3 look = player.getLookAngle().normalize();
+                Vec3 destination = null;
                 for (int distance = 7; distance >= 2; distance--) {
-                    Vec3 destination = player.position().add(look.scale(distance));
-                    AABB moved = player.getBoundingBox().move(destination.subtract(player.position()));
+                    Vec3 candidate = player.position().add(look.scale(distance));
+                    AABB moved = player.getBoundingBox().move(candidate.subtract(player.position()));
                     if (player.level().noCollision(player, moved)) {
-                        player.teleportTo(destination.x, destination.y, destination.z);
-                        player.fallDistance = 0;
+                        destination = candidate;
                         break;
                     }
                 }
+                if (destination == null || !GojoPlayerState.spend(player, GojoConfig.STEP_COST.get())) return;
+                GojoPlayerState.cooldown(player, action, GojoConfig.STEP_COOLDOWN_TICKS.get());
+                GojoNetwork.vfx(player, "step");
+                player.teleportTo(destination.x, destination.y, destination.z);
+                player.fallDistance = 0;
             }
             case "airhang" -> {
                 if (!GojoPlayerState.ready(player, action)
@@ -128,13 +131,24 @@ public record GojoActionPacket(String action) {
                 target.push(direction.x * 2.1, direction.y * 2.1 + 0.3, direction.z * 2.1);
                 target.hurtMarked = true;
             }
-            BlockPos block = BlockPos.containing(point);
-            var state = player.level().getBlockState(block);
-            if (!state.isAir() && state.getDestroySpeed(player.level(), block) >= 0
-                    && !state.is(net.minecraft.world.level.block.Blocks.BEDROCK)
-                    && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL)
-                    && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME)) {
-                player.level().destroyBlock(block, false, player);
+            if (GojoConfig.PURPLE_BLOCK_DESTRUCTION.get()) {
+                Vec3 side = direction.cross(new Vec3(0, 1, 0));
+                if (side.lengthSqr() < 0.001) side = direction.cross(new Vec3(1, 0, 0));
+                side = side.normalize();
+                Vec3 up = direction.cross(side).normalize();
+                for (int lateral = -1; lateral <= 1; lateral++) {
+                    for (int vertical = -1; vertical <= 1; vertical++) {
+                        BlockPos block = BlockPos.containing(point.add(side.scale(lateral)).add(up.scale(vertical)));
+                        var state = player.level().getBlockState(block);
+                        if (!state.isAir() && state.getDestroySpeed(player.level(), block) >= 0
+                                && !state.is(net.minecraft.world.level.block.Blocks.BEDROCK)
+                                && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL)
+                                && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME)
+                                && !state.getBlock().defaultBlockState().hasBlockEntity()) {
+                            player.level().destroyBlock(block, false, player);
+                        }
+                    }
+                }
             }
         }
         GojoNetwork.sync(player);
