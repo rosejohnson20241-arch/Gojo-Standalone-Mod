@@ -12,6 +12,12 @@ public final class GojoConfig {
     public static final ForgeConfigSpec.IntValue RED_COOLDOWN_TICKS;
     public static final ForgeConfigSpec.IntValue PURPLE_COOLDOWN_TICKS;
     public static final ForgeConfigSpec.IntValue DOMAIN_COOLDOWN_TICKS;
+    public static final ForgeConfigSpec.DoubleValue BLUE_COST;
+    public static final ForgeConfigSpec.DoubleValue RED_COST;
+    public static final ForgeConfigSpec.DoubleValue PURPLE_COST;
+    public static final ForgeConfigSpec.DoubleValue DOMAIN_COST;
+    public static final ForgeConfigSpec.DoubleValue RED_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue PURPLE_DAMAGE;
     public static final ForgeConfigSpec SPEC;
 
     static {
@@ -25,6 +31,14 @@ public final class GojoConfig {
         RED_COOLDOWN_TICKS = BUILDER.defineInRange("red_ticks", 120, 0, 72000);
         PURPLE_COOLDOWN_TICKS = BUILDER.defineInRange("purple_ticks", 400, 0, 72000);
         DOMAIN_COOLDOWN_TICKS = BUILDER.defineInRange("domain_ticks", 1200, 0, 72000);
+        BUILDER.pop();
+        BUILDER.push("techniques");
+        BLUE_COST = BUILDER.defineInRange("blue_energy_cost", 18.0, 0.0, 10000.0);
+        RED_COST = BUILDER.defineInRange("red_energy_cost", 22.0, 0.0, 10000.0);
+        PURPLE_COST = BUILDER.defineInRange("purple_energy_cost", 55.0, 0.0, 10000.0);
+        DOMAIN_COST = BUILDER.defineInRange("domain_energy_cost", 75.0, 0.0, 10000.0);
+        RED_DAMAGE = BUILDER.defineInRange("red_damage", 8.0, 0.0, 10000.0);
+        PURPLE_DAMAGE = BUILDER.defineInRange("purple_damage", 24.0, 0.0, 10000.0);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
