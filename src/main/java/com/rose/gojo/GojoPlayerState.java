@@ -38,4 +38,9 @@ public final class GojoPlayerState {
         setEnergy(player, current - amount);
         return true;
     }
+
+    public static void copy(Player original, Player replacement) {
+        CompoundTag oldData = original.getPersistentData();
+        if (oldData.contains(ROOT)) replacement.getPersistentData().put(ROOT, oldData.getCompound(ROOT).copy());
+    }
 }
