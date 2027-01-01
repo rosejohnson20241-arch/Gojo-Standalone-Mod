@@ -102,7 +102,9 @@ public record GojoActionPacket(String action) {
                 }
             }
             case "airhang" -> {
-                if (!GojoPlayerState.spend(player, GojoConfig.AIRHANG_COST.get())) return;
+                if (!GojoPlayerState.ready(player, action)
+                        || !GojoPlayerState.spend(player, GojoConfig.AIRHANG_COST.get())) return;
+                GojoPlayerState.cooldown(player, action, GojoConfig.AIRHANG_COOLDOWN_TICKS.get());
                 GojoPlayerState.startAirHang(player, 45);
                 GojoNetwork.vfx(player, "airhang");
                 player.setDeltaMovement(0, 0, 0);
