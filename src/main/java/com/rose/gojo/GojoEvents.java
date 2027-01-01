@@ -1,7 +1,9 @@
 package com.rose.gojo;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,6 +30,12 @@ public final class GojoEvents {
         } else {
             GojoPlayerState.setEnergy(player, energy + GojoConfig.PASSIVE_REGEN.get() / 20.0);
         }
+
+        if (GojoPlayerState.airHangActive(player)) {
+            player.setDeltaMovement(0.0, 0.0, 0.0);
+            player.fallDistance = 0.0F;
+            player.hurtMarked = true;
+        }
         if (player.tickCount % 5 == 0) GojoNetwork.sync(player);
     }
 
@@ -42,6 +50,26 @@ public final class GojoEvents {
             GojoPlayerState.setInfinity(player, false);
             GojoNetwork.sync(player);
         }
+    }
+
+    @SubscribeEvent
+    public static void onProjectileImpact(ProjectileImpactEvent event) {
+        if (!(event.getProjectile() instanceof Projectile projectile)) return;
+        var nearby = projectile.level().getEntitiesOfClass(ServerPlayer.class,
+                projectile.getBoundingBox().inflate(2.0),
+                player -> GojoPlayerState.infinityActive(player));
+        if (nearby.isEmpty()) return;
+        ServerPlayer defender = nearby.get(0);
+        if (!GojoPlayerState.spend(defender, 1.0)) {
+            GojoPlayerState.setInfinity(defender, false);
+            GojoNetwork.sync(defender);
+            return;
+        }
+        projectile.setDeltaMovement(projectile.getDeltaMovement().scale(-1.25));
+        projectile.setOwner(defender);
+        projectile.hurtMarked = true;
+        event.setCanceled(true);
+        GojoNetwork.sync(defender);
     }
 
     @SubscribeEvent
