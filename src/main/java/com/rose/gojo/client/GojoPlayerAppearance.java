@@ -46,7 +46,7 @@ public final class GojoPlayerAppearance {
         spike(out,matrix,normal,0.12,0.15,0.06,0.23,0.59,0.12,0.92,0.97,1.0);
         spike(out,matrix,normal,0.20,0.10,-0.10,0.32,0.48,-0.18,0.92,0.97,1.0);
 
-        // Raised dark collar of the Jujutsu Tech uniform.\n        cube(out,matrix,normal,-0.19,-0.34,-0.15,0.19,-0.19,0.15,0.035,0.055,0.095);\n\n        // Dark blindfold / glasses band and Six Eyes glint.
+        // Dark blindfold / glasses band and Six Eyes glint.
         if (GojoClientState.blindfold(player.getUUID())) {
             solidCube(solid,matrix,-0.257,-0.105,-0.258,0.257,0.005,-0.235,0.012,0.02,0.038);
             cube(out,matrix,normal,-0.257,-0.105,-0.258,0.257,0.005,-0.235,0.015,0.025,0.045);
