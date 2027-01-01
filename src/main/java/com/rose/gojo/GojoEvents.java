@@ -54,7 +54,7 @@ public final class GojoEvents {
 
     @SubscribeEvent
     public static void onProjectileImpact(ProjectileImpactEvent event) {
-        if (!(event.getProjectile() instanceof Projectile projectile)) return;
+        Projectile projectile = event.getProjectile();
         var nearby = projectile.level().getEntitiesOfClass(ServerPlayer.class,
                 projectile.getBoundingBox().inflate(2.0),
                 player -> GojoPlayerState.infinityActive(player));
