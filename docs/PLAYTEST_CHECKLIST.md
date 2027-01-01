@@ -5,7 +5,7 @@ This checklist is for the first real Forge client/server validation pass. The CI
 ## Install
 1. Install Minecraft Java Edition 1.20.1.
 2. Install Forge 47.2.0 with Java 17.
-3. Put the built `gojo_limitless-0.1.0.jar` in the instance `mods` folder.
+3. Put the built `gojo_limitless-0.2.0.jar` in the instance `mods` folder.
 4. Launch a client and a Forge dedicated server with the same mod build.
 
 ## Technique checks
