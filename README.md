@@ -1,4 +1,4 @@
-# Gojo: Limitless — Standalone Minecraft Mod
+# Gojo: Limitless — Standalone Minecraft Mod (0.2.0)
 
 A standalone Satoru Gojo-inspired techniques mod for **Minecraft 1.20.1 / Forge 47.2.0 / Java 17**. This is a separate project; it does not depend on the older Gojo mod repository.
 
