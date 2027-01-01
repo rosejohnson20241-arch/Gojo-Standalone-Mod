@@ -16,8 +16,21 @@ public final class GojoCommands {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("gojo")
-                .requires(source -> source.hasPermission(2))
-                .then(Commands.literal("dummy").executes(context -> {
+                .then(Commands.literal("awaken").executes(context -> {
+                    var player = context.getSource().getPlayerOrException();
+                    player.getPersistentData().putBoolean("GojoAwakened", true);
+                    context.getSource().sendSuccess(() -> Component.literal(
+                            "Six Eyes awakened. Gojo's hair and blindfold are now visible."), false);
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("restore").executes(context -> {
+                    var player = context.getSource().getPlayerOrException();
+                    player.getPersistentData().putBoolean("GojoAwakened", false);
+                    context.getSource().sendSuccess(() -> Component.literal(
+                            "Gojo appearance disabled."), false);
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("dummy").requires(source -> source.hasPermission(2)).executes(context -> {
                     var source = context.getSource();
                     ArmorStand dummy = EntityType.ARMOR_STAND.create(source.getLevel());
                     if (dummy == null) return 0;
