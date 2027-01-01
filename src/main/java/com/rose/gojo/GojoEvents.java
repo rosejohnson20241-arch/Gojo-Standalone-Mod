@@ -50,7 +50,7 @@ public final class GojoEvents {
     public static void onLivingAttack(LivingAttackEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!GojoPlayerState.infinityActive(player)) return;
-        if (GojoPlayerState.spend(player, 2.0)) {
+        if (GojoPlayerState.spend(player, GojoConfig.INFINITY_HIT_COST.get())) {
             event.setCanceled(true);
             GojoNetwork.sync(player);
         } else {
