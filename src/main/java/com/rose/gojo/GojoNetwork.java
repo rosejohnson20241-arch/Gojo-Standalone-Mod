@@ -54,6 +54,6 @@ public final class GojoNetwork {
     public static void sync(ServerPlayer player) {
         double normalized = GojoPlayerState.energy(player) / GojoConfig.MAX_CURSED_ENERGY.get() * 100.0;
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
-                new GojoSyncPacket(normalized, GojoPlayerState.infinityActive(player)));
+                new GojoSyncPacket(normalized, GojoPlayerState.infinityActive(player), player.getPersistentData().getBoolean("GojoAwakened")));
     }
 }
