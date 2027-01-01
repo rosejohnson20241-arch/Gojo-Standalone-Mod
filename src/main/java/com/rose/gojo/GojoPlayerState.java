@@ -1,0 +1,41 @@
+package com.rose.gojo;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+
+public final class GojoPlayerState {
+    private static final String ROOT = "GojoLimitless";
+    private static final String ENERGY = "CursedEnergy";
+    private static final String INFINITY = "InfinityActive";
+
+    private GojoPlayerState() {}
+
+    private static CompoundTag data(Player player) {
+        CompoundTag root = player.getPersistentData();
+        if (!root.contains(ROOT)) root.put(ROOT, new CompoundTag());
+        return root.getCompound(ROOT);
+    }
+
+    public static double energy(Player player) {
+        return data(player).contains(ENERGY) ? data(player).getDouble(ENERGY) : GojoConfig.MAX_CURSED_ENERGY.get();
+    }
+
+    public static void setEnergy(Player player, double value) {
+        data(player).putDouble(ENERGY, Math.max(0.0, Math.min(GojoConfig.MAX_CURSED_ENERGY.get(), value)));
+    }
+
+    public static boolean infinityActive(Player player) {
+        return data(player).getBoolean(INFINITY);
+    }
+
+    public static void setInfinity(Player player, boolean active) {
+        data(player).putBoolean(INFINITY, active);
+    }
+
+    public static boolean spend(Player player, double amount) {
+        double current = energy(player);
+        if (current < amount) return false;
+        setEnergy(player, current - amount);
+        return true;
+    }
+}
