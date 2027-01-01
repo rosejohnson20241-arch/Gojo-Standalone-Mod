@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p run
-          printf 'eula=true\\n' > run/eula.txt
+          printf 'eula=true\n' > run/eula.txt
           set +e
           timeout 300s gradle runServer --no-daemon
           server_status=$?
