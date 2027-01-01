@@ -27,11 +27,13 @@ public record GojoActionPacket(String action) {
                 boolean next = !GojoPlayerState.infinityActive(player);
                 if (next && GojoPlayerState.energy(player) <= 0) return;
                 GojoPlayerState.setInfinity(player, next);
+                if (next) GojoNetwork.vfx(player, "infinity");
                 GojoNetwork.sync(player);
             }
             case "blue" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 18)) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.BLUE_COOLDOWN_TICKS.get());
+                GojoNetwork.vfx(player, "blue");
                 Vec3 center = player.position().add(player.getLookAngle().scale(5.0));
                 AABB area = new AABB(center, center).inflate(6.0);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
@@ -44,6 +46,7 @@ public record GojoActionPacket(String action) {
             case "red" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 22)) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.RED_COOLDOWN_TICKS.get());
+                GojoNetwork.vfx(player, "red");
                 Vec3 center = player.position().add(player.getLookAngle().scale(4.0));
                 AABB area = new AABB(center, center).inflate(4.5);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
@@ -57,6 +60,7 @@ public record GojoActionPacket(String action) {
             case "purple" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 55)) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.PURPLE_COOLDOWN_TICKS.get());
+                GojoNetwork.vfx(player, "purple");
                 Vec3 start = player.getEyePosition();
                 Vec3 direction = player.getLookAngle().normalize();
                 for (int step = 1; step <= 24; step++) {
@@ -79,6 +83,7 @@ public record GojoActionPacket(String action) {
             case "domain" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 75)) return;
                 GojoPlayerState.cooldown(player, action, GojoConfig.DOMAIN_COOLDOWN_TICKS.get());
+                GojoNetwork.vfx(player, "domain");
                 AABB area = player.getBoundingBox().inflate(12.0);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
                         entity -> entity != player && entity.isAlive())) {
@@ -93,6 +98,7 @@ public record GojoActionPacket(String action) {
             case "dash" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 8)) return;
                 GojoPlayerState.cooldown(player, action, 18);
+                GojoNetwork.vfx(player, "dash");
                 Vec3 motion = player.getLookAngle().normalize().scale(2.2);
                 player.setDeltaMovement(motion.x, Math.max(0.15, motion.y), motion.z);
                 player.hurtMarked = true;
@@ -100,6 +106,7 @@ public record GojoActionPacket(String action) {
             case "step" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 14)) return;
                 GojoPlayerState.cooldown(player, action, 35);
+                GojoNetwork.vfx(player, "step");
                 Vec3 look = player.getLookAngle().normalize();
                 for (int distance = 7; distance >= 2; distance--) {
                     Vec3 destination = player.position().add(look.scale(distance));
@@ -114,6 +121,7 @@ public record GojoActionPacket(String action) {
             case "airhang" -> {
                 if (!GojoPlayerState.spend(player, 10)) return;
                 GojoPlayerState.startAirHang(player, 45);
+                GojoNetwork.vfx(player, "airhang");
                 player.setDeltaMovement(0, 0, 0);
                 player.hurtMarked = true;
             }
