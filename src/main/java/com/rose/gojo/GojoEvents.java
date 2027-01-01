@@ -18,6 +18,13 @@ public final class GojoEvents {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
         if (!(event.player instanceof ServerPlayer player)) return;
 
+        int purpleCharge = player.getPersistentData().getInt("GojoPurpleCharge");
+        if (purpleCharge > 0) {
+            purpleCharge--;
+            player.getPersistentData().putInt("GojoPurpleCharge", purpleCharge);
+            if (purpleCharge == 0) GojoActionPacket.releasePurple(player);
+        }
+
         double energy = GojoPlayerState.energy(player);
         if (GojoPlayerState.infinityActive(player)) {
             energy -= GojoConfig.INFINITY_DRAIN.get() / 20.0;
