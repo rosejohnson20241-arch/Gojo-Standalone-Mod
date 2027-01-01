@@ -19,6 +19,7 @@ public final class GojoCommands {
                 .then(Commands.literal("awaken").executes(context -> {
                     var player = context.getSource().getPlayerOrException();
                     player.getPersistentData().putBoolean("GojoAwakened", true);
+                    player.getPersistentData().putBoolean("GojoBlindfold", true);
                     GojoNetwork.sync(player);
                     context.getSource().sendSuccess(() -> Component.literal(
                             "Six Eyes awakened. Gojo's hair and blindfold are now visible."), false);
@@ -30,6 +31,22 @@ public final class GojoCommands {
                     GojoNetwork.sync(player);
                     context.getSource().sendSuccess(() -> Component.literal(
                             "Gojo appearance disabled."), false);
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("blindfold").executes(context -> {
+                    var player = context.getSource().getPlayerOrException();
+                    boolean next = !player.getPersistentData().getBoolean("GojoBlindfold");
+                    player.getPersistentData().putBoolean("GojoBlindfold", next);
+                    GojoNetwork.sync(player);
+                    context.getSource().sendSuccess(() -> Component.literal(
+                            next ? "Blindfold on." : "Blindfold off; Six Eyes shades active."), false);
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("shades").executes(context -> {
+                    var player = context.getSource().getPlayerOrException();
+                    player.getPersistentData().putBoolean("GojoBlindfold", false);
+                    GojoNetwork.sync(player);
+                    context.getSource().sendSuccess(() -> Component.literal("Six Eyes sunglasses equipped."), false);
                     return Command.SINGLE_SUCCESS;
                 }))
                 .then(Commands.literal("dummy").requires(source -> source.hasPermission(2)).executes(context -> {
