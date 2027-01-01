@@ -19,7 +19,7 @@ public final class GojoPlayerAppearance {
     @SubscribeEvent
     public static void renderGojoHair(RenderPlayerEvent.Post event) {
         Player player = event.getEntity();
-        if (!player.getPersistentData().getBoolean("GojoAwakened")) return;
+        if (player != net.minecraft.client.Minecraft.getInstance().player || !GojoClientState.awakened()) return;
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
