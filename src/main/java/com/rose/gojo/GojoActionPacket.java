@@ -79,16 +79,16 @@ public record GojoActionPacket(String action) {
                 }
             }
             case "dash" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 8)) return;
-                GojoPlayerState.cooldown(player, action, 18);
+                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.DASH_COST.get())) return;
+                GojoPlayerState.cooldown(player, action, GojoConfig.DASH_COOLDOWN_TICKS.get());
                 GojoNetwork.vfx(player, "dash");
                 Vec3 motion = player.getLookAngle().normalize().scale(2.2);
                 player.setDeltaMovement(motion.x, Math.max(0.15, motion.y), motion.z);
                 player.hurtMarked = true;
             }
             case "step" -> {
-                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 14)) return;
-                GojoPlayerState.cooldown(player, action, 35);
+                if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, GojoConfig.STEP_COST.get())) return;
+                GojoPlayerState.cooldown(player, action, GojoConfig.STEP_COOLDOWN_TICKS.get());
                 GojoNetwork.vfx(player, "step");
                 Vec3 look = player.getLookAngle().normalize();
                 for (int distance = 7; distance >= 2; distance--) {
@@ -102,7 +102,7 @@ public record GojoActionPacket(String action) {
                 }
             }
             case "airhang" -> {
-                if (!GojoPlayerState.spend(player, 10)) return;
+                if (!GojoPlayerState.spend(player, GojoConfig.AIRHANG_COST.get())) return;
                 GojoPlayerState.startAirHang(player, 45);
                 GojoNetwork.vfx(player, "airhang");
                 player.setDeltaMovement(0, 0, 0);
