@@ -31,7 +31,7 @@ public record GojoActionPacket(String action) {
             }
             case "blue" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 18)) return;
-                GojoPlayerState.cooldown(player, action, 50);
+                GojoPlayerState.cooldown(player, action, GojoConfig.BLUE_COOLDOWN_TICKS.get());
                 Vec3 center = player.position().add(player.getLookAngle().scale(5.0));
                 AABB area = new AABB(center, center).inflate(6.0);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
@@ -43,7 +43,7 @@ public record GojoActionPacket(String action) {
             }
             case "red" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 22)) return;
-                GojoPlayerState.cooldown(player, action, 70);
+                GojoPlayerState.cooldown(player, action, GojoConfig.RED_COOLDOWN_TICKS.get());
                 Vec3 center = player.position().add(player.getLookAngle().scale(4.0));
                 AABB area = new AABB(center, center).inflate(4.5);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
@@ -56,7 +56,7 @@ public record GojoActionPacket(String action) {
             }
             case "purple" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 55)) return;
-                GojoPlayerState.cooldown(player, action, 240);
+                GojoPlayerState.cooldown(player, action, GojoConfig.PURPLE_COOLDOWN_TICKS.get());
                 Vec3 start = player.getEyePosition();
                 Vec3 direction = player.getLookAngle().normalize();
                 for (int step = 1; step <= 24; step++) {
@@ -78,7 +78,7 @@ public record GojoActionPacket(String action) {
             }
             case "domain" -> {
                 if (!GojoPlayerState.ready(player, action) || !GojoPlayerState.spend(player, 75)) return;
-                GojoPlayerState.cooldown(player, action, 400);
+                GojoPlayerState.cooldown(player, action, GojoConfig.DOMAIN_COOLDOWN_TICKS.get());
                 AABB area = player.getBoundingBox().inflate(12.0);
                 for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
                         entity -> entity != player && entity.isAlive())) {
