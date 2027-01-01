@@ -42,7 +42,7 @@ Keybinds are configurable in Minecraft Controls under **Gojo Techniques**.
 
 ## Configuration
 
-After the first launch, edit `config/gojo_limitless-common.toml`. It contains the cursed-energy maximum, passive regeneration, Infinity drain, technique costs, damage values, and cooldowns (in ticks).
+After the first launch, edit `config/gojo_limitless-common.toml`. It contains the cursed-energy maximum, passive regeneration, Infinity drain, technique costs (including dash, Blue-Step, air-hang, and Infinity hit protection), damage values, and cooldowns (in ticks).
 
 ## Build
 
