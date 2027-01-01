@@ -53,6 +53,14 @@ public final class GojoPlayerState {
 
     public static void copy(Player original, Player replacement) {
         CompoundTag oldData = original.getPersistentData();
-        if (oldData.contains(ROOT)) replacement.getPersistentData().put(ROOT, oldData.getCompound(ROOT).copy());
+        CompoundTag newData = replacement.getPersistentData();
+        if (oldData.contains(ROOT)) newData.put(ROOT, oldData.getCompound(ROOT).copy());
+        // Appearance flags live alongside technique state and should survive death/respawn.
+        if (oldData.contains("GojoAwakened")) {
+            newData.putBoolean("GojoAwakened", oldData.getBoolean("GojoAwakened"));
+        }
+        if (oldData.contains("GojoBlindfold")) {
+            newData.putBoolean("GojoBlindfold", oldData.getBoolean("GojoBlindfold"));
+        }
     }
 }
