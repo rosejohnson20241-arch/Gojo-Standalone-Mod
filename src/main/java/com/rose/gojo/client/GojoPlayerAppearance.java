@@ -41,7 +41,6 @@ public final class GojoPlayerAppearance {
         line(out,matrix,normal,-0.18,-0.045,-0.263,0.18,-0.045,-0.263,0.25,0.82,1.0);
         line(out,matrix,normal,-0.12,-0.075,-0.264,-0.04,-0.075,-0.264,0.5,0.9,1.0);
         line(out,matrix,normal,0.04,-0.075,-0.264,0.12,-0.075,-0.264,0.5,0.9,1.0);
-        event.getMultiBufferSource().endBatch(RenderType.lines());
         pose.popPose();
     }
 
