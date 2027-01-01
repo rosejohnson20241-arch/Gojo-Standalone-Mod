@@ -3,6 +3,7 @@ package com.rose.gojo;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -27,6 +28,7 @@ public final class GojoEvents {
         } else {
             GojoPlayerState.setEnergy(player, energy + GojoConfig.PASSIVE_REGEN.get() / 20.0);
         }
+        if (player.tickCount % 5 == 0) GojoNetwork.sync(player);
     }
 
     @SubscribeEvent
@@ -35,8 +37,15 @@ public final class GojoEvents {
         if (!GojoPlayerState.infinityActive(player)) return;
         if (GojoPlayerState.spend(player, 2.0)) {
             event.setCanceled(true);
+            GojoNetwork.sync(player);
         } else {
             GojoPlayerState.setInfinity(player, false);
+            GojoNetwork.sync(player);
         }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        GojoPlayerState.copy(event.getOriginal(), event.getEntity());
     }
 }
