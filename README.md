@@ -1,4 +1,4 @@
-# Gojo: Limitless — Standalone Minecraft Mod (0.2.0)
+# Gojo: Limitless — Standalone Minecraft Mod (0.3.0)
 
 A standalone Satoru Gojo-inspired techniques mod for **Minecraft 1.20.1 / Forge 47.2.0 / Java 17**. This is a separate project; it does not depend on the older Gojo mod repository.
 
@@ -13,6 +13,8 @@ A standalone Satoru Gojo-inspired techniques mod for **Minecraft 1.20.1 / Forge 
 - Custom-rendered geometric energy effects for Blue, Red, Purple, Domain, Infinity, dash, and air-hang. Major techniques now emit animated, deterministic prism-like energy/debris shards and layered domain rings using custom geometry rather than vanilla particle spam.
 - Optional Gojo player appearance overlay: spiky white hair silhouette, blindfold or Six Eyes sunglasses, and cyan eye highlights. Appearance state is synchronized to nearby clients so other players can see it in multiplayer.
 - Short screen-space impact flashes for Blue, Red, Hollow Purple, and Unlimited Void, layered over the world-space energy geometry.
+- A compact Cursed Energy HUD rendered once per frame, with synchronized state after respawn.
+- Infinity projectile deflection selects the nearest eligible defender, avoids reflecting the defender's own projectile, and only deflects a projectile once.
 - Configurable energy maximum, regeneration, Infinity drain, technique costs, damage, cooldowns, and Hollow Purple block destruction.
 - Training target command for testing.
 
@@ -57,4 +59,4 @@ The mod jar is written to `build/libs/`. GitHub Actions builds on every push and
 
 ## Release notes
 
-The core gameplay systems, networking, HUD, custom geometry effects, animated energy shards, technique impact flashes, multiplayer appearance synchronization, and optional appearance overlay are implemented. Appearance flags and technique state persist through player respawn. Blue now pulls toward its focal point, Red pushes away from its focal point, and Blue-Step does not consume energy if no safe landing position exists. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
+The core gameplay systems, networking, HUD, custom geometry effects, animated energy shards, technique impact flashes, multiplayer appearance synchronization, and optional appearance overlay are implemented. Version 0.3.0 also fixes client impact-flash triggering, duplicate HUD rendering, projectile-deflection edge cases, and immediate state synchronization after respawn. Appearance flags and technique state persist through player respawn. Blue now pulls toward its focal point, Red pushes away from its focal point, and Blue-Step does not consume energy if no safe landing position exists. The player appearance is a lightweight custom-rendered overlay rather than a replacement player rig/skin pack; the cinematic effects are custom line geometry, not a full post-processing shader suite. Validate the build artifact and test in a real Forge client/server before treating this as a production release.
