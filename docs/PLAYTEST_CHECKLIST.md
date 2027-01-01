@@ -1,4 +1,4 @@
-# Gojo Limitless playtest checklist
+# Gojo Limitless 0.3.0 playtest checklist
 
 This checklist is for the first real Forge client/server validation pass. The CI build proves the sources compile; it does not replace a Minecraft runtime test.
 
@@ -11,7 +11,8 @@ This checklist is for the first real Forge client/server validation pass. The CI
 ## Technique checks
 - [ ] Join a world and confirm the Cursed Energy HUD appears and regenerates.
 - [ ] Press G to enable Infinity; receive ordinary melee damage and verify the shield drains energy.
-- [ ] Fire a projectile at Infinity and verify it is deflected; verify the shield drops when energy is exhausted.
+- [ ] Fire a projectile at Infinity and verify it is deflected once toward the nearest active defender; verify the shield drops when energy is exhausted.
+- [ ] Fire your own projectile while Infinity is active and verify it is not reflected.
 - [ ] Press H near mobs and verify Blue pulls targets toward its focal point.
 - [ ] Press J near mobs and verify Red damages and repels targets.
 - [ ] Press K and wait through the charge-up; verify Hollow Purple travels forward, damages targets, and removes breakable blocks.
@@ -19,6 +20,8 @@ This checklist is for the first real Forge client/server validation pass. The CI
 - [ ] Press V and verify dash movement and its cooldown.
 - [ ] Press B toward open space and verify Blue-Step only teleports to a collision-free destination.
 - [ ] Press N and verify the short air-hang, energy cost, and cooldown.
+- [ ] Verify the HUD appears once, not duplicated, and that technique impact flashes trigger for Blue, Red, Purple, and Domain.
+- [ ] Verify energy, Infinity, and appearance state synchronize immediately after respawn.
 - [ ] Verify technique state and appearance remain synchronized for nearby players in multiplayer.
 
 ## Appearance checks
