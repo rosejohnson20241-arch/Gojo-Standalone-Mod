@@ -2,6 +2,7 @@ package com.rose.gojo;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -26,6 +27,11 @@ public final class GojoNetwork {
                 .decoder(GojoActionPacket::decode)
                 .consumerMainThread(GojoActionPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(GojoVfxPacket.class, 2)
+                .encoder(GojoVfxPacket::encode)
+                .decoder(GojoVfxPacket::decode)
+                .consumerMainThread(GojoVfxPacket::handle)
+                .add();
         CHANNEL.messageBuilder(GojoSyncPacket.class, 1)
                 .encoder(GojoSyncPacket::encode)
                 .decoder(GojoSyncPacket::decode)
@@ -36,6 +42,14 @@ public final class GojoNetwork {
 
     public static void sendAction(String action) {
         CHANNEL.sendToServer(new GojoActionPacket(action));
+    }
+
+    public static void vfx(ServerPlayer player, String effect) {
+        var pos = player.position();
+        var look = player.getLookAngle();
+        CHANNEL.send(PacketDistributor.NEAR.with(() -> new PacketDistributor.TargetPoint(
+                pos.x, pos.y, pos.z, 64.0, player.level().dimension())),
+                new GojoVfxPacket(effect, pos.x, pos.y, pos.z, look.x, look.y, look.z));
     }
 
     public static void sync(ServerPlayer player) {
