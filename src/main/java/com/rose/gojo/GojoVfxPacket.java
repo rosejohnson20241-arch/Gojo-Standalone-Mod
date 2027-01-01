@@ -27,7 +27,8 @@ public record GojoVfxPacket(String effect, double x, double y, double z,
         NetworkEvent.Context context = supplier.get();
         context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
                 GojoVfx.add(packet.effect, new Vec3(packet.x, packet.y, packet.z),
-                        new Vec3(packet.dx, packet.dy, packet.dz))));
+                        new Vec3(packet.dx, packet.dy, packet.dz));
+                GojoScreenFx.trigger(packet.effect)));
         context.setPacketHandled(true);
     }
 }
