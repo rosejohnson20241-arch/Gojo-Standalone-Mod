@@ -1,6 +1,7 @@
 package com.rose.gojo;
 
 import com.rose.gojo.client.GojoVfx;
+import com.rose.gojo.client.GojoScreenFx;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
