@@ -104,6 +104,14 @@ public final class GojoVfx {
                 ringTilt(out,m,n,center,radius*0.8,t*0.16,1.0,0.38,0.12,0.95f);
                 spokes(out,m,n,center,radius,1.0,0.18,0.1);
             }
+            case "purple_charge" -> {
+                Vec3 center=e.position.add(0,1.1,0);
+                double radius=0.5+Math.min(1.0,t/30.0)*1.1;
+                ring(out,m,n,center,radius,0.7,0.25,1.0,1.0f);
+                ringTilt(out,m,n,center,radius*0.85,t*0.19,0.35,0.2,0.95,0.95f);
+                ringTilt(out,m,n,center,radius*0.65,-t*0.14,0.9,0.8,1.0,0.95f);
+                sphere(out,m,n,center,radius*0.42,0.5,0.15,0.95,0.7f);
+            }
             case "purple" -> {
                 Vec3 start=e.position.add(0,1.0,0);
                 Vec3 end=start.add(e.direction.scale(32));
