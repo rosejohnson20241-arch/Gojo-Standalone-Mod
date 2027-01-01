@@ -122,11 +122,15 @@ public record GojoActionPacket(String action) {
         GojoNetwork.vfx(player, "purple");
         Vec3 start = player.getEyePosition();
         Vec3 direction = player.getLookAngle().normalize();
+        // A target can overlap several adjacent beam samples. Track UUIDs so the
+        // beam deals one hit per target instead of multiplying damage by overlap.
+        java.util.Set<java.util.UUID> hitTargets = new java.util.HashSet<>();
         for (int step = 1; step <= 28; step++) {
             Vec3 point = start.add(direction.scale(step * 1.25));
             AABB area = new AABB(point, point).inflate(2.1);
             for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
-                    entity -> entity != player && entity.isAlive())) {
+                    entity -> entity != player && entity.isAlive() && !hitTargets.contains(entity.getUUID()))) {
+                hitTargets.add(target.getUUID());
                 target.hurt(player.damageSources().playerAttack(player), GojoConfig.PURPLE_DAMAGE.get().floatValue());
                 target.push(direction.x * 2.1, direction.y * 2.1 + 0.3, direction.z * 2.1);
                 target.hurtMarked = true;
@@ -144,7 +148,7 @@ public record GojoActionPacket(String action) {
                                 && !state.is(net.minecraft.world.level.block.Blocks.BEDROCK)
                                 && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL)
                                 && !state.is(net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME)
-                                && !state.getBlock().defaultBlockState().hasBlockEntity()) {
+                                && !state.hasBlockEntity()) {
                             player.level().destroyBlock(block, false, player);
                         }
                     }
