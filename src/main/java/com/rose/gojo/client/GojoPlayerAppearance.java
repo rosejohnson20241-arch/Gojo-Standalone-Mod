@@ -19,7 +19,7 @@ public final class GojoPlayerAppearance {
     @SubscribeEvent
     public static void renderGojoHair(RenderPlayerEvent.Post event) {
         Player player = event.getEntity();
-        if (player != net.minecraft.client.Minecraft.getInstance().player || !GojoClientState.awakened()) return;
+        if (!GojoClientState.awakened(player.getUUID())) return;
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
@@ -37,7 +37,7 @@ public final class GojoPlayerAppearance {
         spike(out,matrix,normal,0.20,0.10,-0.10,0.32,0.48,-0.18,0.92,0.97,1.0);
 
         // Raised dark collar of the Jujutsu Tech uniform.\n        cube(out,matrix,normal,-0.19,-0.34,-0.15,0.19,-0.19,0.15,0.035,0.055,0.095);\n\n        // Dark blindfold / glasses band and Six Eyes glint.
-        if (GojoClientState.blindfold()) {
+        if (GojoClientState.blindfold(player.getUUID())) {
             cube(out,matrix,normal,-0.257,-0.105,-0.258,0.257,0.005,-0.235,0.015,0.025,0.045);
             line(out,matrix,normal,-0.18,-0.045,-0.263,0.18,-0.045,-0.263,0.25,0.82,1.0);
         } else {
