@@ -62,9 +62,9 @@ public final class GojoVfx {
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || EFFECTS.isEmpty()) return;
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return;
+        if (mc.level == null || (EFFECTS.isEmpty() && (mc.player == null || !GojoClientState.infinity()))) return;
         Vec3 camera = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
@@ -73,6 +73,10 @@ public final class GojoVfx {
         Matrix3f normal = pose.last().normal();
         VertexConsumer lines = mc.renderBuffers().bufferSource().getBuffer(RenderType.lines());
         for (Effect effect : EFFECTS) draw(effect, lines, matrix, normal);
+        if (mc.player != null && GojoClientState.infinity()) {
+            Vec3 p = mc.player.position().add(0, 0.05, 0);
+            draw(new Effect("infinity", p, Vec3.ZERO), lines, matrix, normal);
+        }
         mc.renderBuffers().bufferSource().endBatch(RenderType.lines());
         pose.popPose();
     }
