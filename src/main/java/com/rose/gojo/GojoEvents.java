@@ -91,5 +91,10 @@ public final class GojoEvents {
     @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone event) {
         GojoPlayerState.copy(event.getOriginal(), event.getEntity());
+        if (event.getEntity() instanceof ServerPlayer replacement) {
+            // Push the restored energy/Infinity/appearance state immediately after
+            // respawn instead of waiting for the periodic five-tick sync.
+            GojoNetwork.sync(replacement);
+        }
     }
 }
