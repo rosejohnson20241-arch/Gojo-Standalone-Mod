@@ -25,6 +25,7 @@ public final class GojoConfig {
     public static final ForgeConfigSpec.DoubleValue STEP_COST;
     public static final ForgeConfigSpec.DoubleValue AIRHANG_COST;
     public static final ForgeConfigSpec.DoubleValue INFINITY_HIT_COST;
+    public static final ForgeConfigSpec.BooleanValue PURPLE_BLOCK_DESTRUCTION;
     public static final ForgeConfigSpec SPEC;
 
     static {
@@ -53,6 +54,7 @@ public final class GojoConfig {
         STEP_COST = BUILDER.defineInRange("blue_step_energy_cost", 14.0, 0.0, 10000.0);
         AIRHANG_COST = BUILDER.defineInRange("air_hang_energy_cost", 10.0, 0.0, 10000.0);
         INFINITY_HIT_COST = BUILDER.defineInRange("infinity_hit_energy_cost", 2.0, 0.0, 10000.0);
+        PURPLE_BLOCK_DESTRUCTION = BUILDER.define("hollow_purple_block_destruction", true);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
