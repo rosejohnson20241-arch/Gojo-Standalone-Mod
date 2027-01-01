@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: gojo-limitless-build
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
