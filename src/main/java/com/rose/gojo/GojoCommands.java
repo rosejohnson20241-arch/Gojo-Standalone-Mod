@@ -19,6 +19,7 @@ public final class GojoCommands {
                 .then(Commands.literal("awaken").executes(context -> {
                     var player = context.getSource().getPlayerOrException();
                     player.getPersistentData().putBoolean("GojoAwakened", true);
+                    GojoNetwork.sync(player);
                     context.getSource().sendSuccess(() -> Component.literal(
                             "Six Eyes awakened. Gojo's hair and blindfold are now visible."), false);
                     return Command.SINGLE_SUCCESS;
@@ -26,6 +27,7 @@ public final class GojoCommands {
                 .then(Commands.literal("restore").executes(context -> {
                     var player = context.getSource().getPlayerOrException();
                     player.getPersistentData().putBoolean("GojoAwakened", false);
+                    GojoNetwork.sync(player);
                     context.getSource().sendSuccess(() -> Component.literal(
                             "Gojo appearance disabled."), false);
                     return Command.SINGLE_SUCCESS;
