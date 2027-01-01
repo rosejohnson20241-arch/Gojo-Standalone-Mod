@@ -14,6 +14,7 @@ public final class GojoConfig {
     public static final ForgeConfigSpec.IntValue DOMAIN_COOLDOWN_TICKS;
     public static final ForgeConfigSpec.IntValue DASH_COOLDOWN_TICKS;
     public static final ForgeConfigSpec.IntValue STEP_COOLDOWN_TICKS;
+    public static final ForgeConfigSpec.IntValue AIRHANG_COOLDOWN_TICKS;
     public static final ForgeConfigSpec.DoubleValue BLUE_COST;
     public static final ForgeConfigSpec.DoubleValue RED_COST;
     public static final ForgeConfigSpec.DoubleValue PURPLE_COST;
@@ -39,6 +40,7 @@ public final class GojoConfig {
         DOMAIN_COOLDOWN_TICKS = BUILDER.defineInRange("domain_ticks", 1200, 0, 72000);
         DASH_COOLDOWN_TICKS = BUILDER.defineInRange("dash_ticks", 18, 0, 72000);
         STEP_COOLDOWN_TICKS = BUILDER.defineInRange("blue_step_ticks", 35, 0, 72000);
+        AIRHANG_COOLDOWN_TICKS = BUILDER.defineInRange("air_hang_ticks", 160, 0, 72000);
         BUILDER.pop();
         BUILDER.push("techniques");
         BLUE_COST = BUILDER.defineInRange("blue_energy_cost", 18.0, 0.0, 10000.0);
