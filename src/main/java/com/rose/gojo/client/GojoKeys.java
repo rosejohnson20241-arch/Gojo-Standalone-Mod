@@ -18,6 +18,8 @@ public final class GojoKeys {
     private static KeyMapping purple;
     private static KeyMapping domain;
     private static KeyMapping dash;
+    private static KeyMapping step;
+    private static KeyMapping airhang;
 
     private GojoKeys() {}
 
@@ -29,12 +31,16 @@ public final class GojoKeys {
         purple = key("key.gojo.purple", GLFW.GLFW_KEY_K);
         domain = key("key.gojo.domain", GLFW.GLFW_KEY_L);
         dash = key("key.gojo.dash", GLFW.GLFW_KEY_V);
+        step = key("key.gojo.step", GLFW.GLFW_KEY_B);
+        airhang = key("key.gojo.airhang", GLFW.GLFW_KEY_N);
         event.register(infinity);
         event.register(blue);
         event.register(red);
         event.register(purple);
         event.register(domain);
         event.register(dash);
+        event.register(step);
+        event.register(airhang);
     }
 
     private static KeyMapping key(String name, int key) {
@@ -54,6 +60,8 @@ public final class GojoKeys {
             if (purple != null && purple.consumeClick()) GojoNetwork.sendAction("purple");
             if (domain != null && domain.consumeClick()) GojoNetwork.sendAction("domain");
             if (dash != null && dash.consumeClick()) GojoNetwork.sendAction("dash");
+            if (step != null && step.consumeClick()) GojoNetwork.sendAction("step");
+            if (airhang != null && airhang.consumeClick()) GojoNetwork.sendAction("airhang");
         }
     }
 }
