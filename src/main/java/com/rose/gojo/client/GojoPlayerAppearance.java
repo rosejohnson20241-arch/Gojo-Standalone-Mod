@@ -37,10 +37,16 @@ public final class GojoPlayerAppearance {
         spike(out,matrix,normal,0.20,0.10,-0.10,0.32,0.48,-0.18,0.92,0.97,1.0);
 
         // Dark blindfold / glasses band and Six Eyes glint.
-        cube(out,matrix,normal,-0.257,-0.105,-0.258,0.257,0.005,-0.235,0.015,0.025,0.045);
-        line(out,matrix,normal,-0.18,-0.045,-0.263,0.18,-0.045,-0.263,0.25,0.82,1.0);
-        line(out,matrix,normal,-0.12,-0.075,-0.264,-0.04,-0.075,-0.264,0.5,0.9,1.0);
-        line(out,matrix,normal,0.04,-0.075,-0.264,0.12,-0.075,-0.264,0.5,0.9,1.0);
+        if (GojoClientState.blindfold()) {
+            cube(out,matrix,normal,-0.257,-0.105,-0.258,0.257,0.005,-0.235,0.015,0.025,0.045);
+            line(out,matrix,normal,-0.18,-0.045,-0.263,0.18,-0.045,-0.263,0.25,0.82,1.0);
+        } else {
+            cube(out,matrix,normal,-0.245,-0.10,-0.262,-0.025,0.015,-0.235,0.015,0.025,0.045);
+            cube(out,matrix,normal,0.025,-0.10,-0.262,0.245,0.015,-0.235,0.015,0.025,0.045);
+            line(out,matrix,normal,-0.025,-0.045,-0.263,0.025,-0.045,-0.263,0.25,0.82,1.0);
+            line(out,matrix,normal,-0.18,-0.055,-0.264,-0.07,-0.055,-0.264,0.5,0.9,1.0);
+            line(out,matrix,normal,0.07,-0.055,-0.264,0.18,-0.055,-0.264,0.5,0.9,1.0);
+        }
         pose.popPose();
     }
 
