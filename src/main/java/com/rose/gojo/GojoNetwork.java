@@ -1,6 +1,7 @@
 package com.rose.gojo;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -25,10 +26,21 @@ public final class GojoNetwork {
                 .decoder(GojoActionPacket::decode)
                 .consumerMainThread(GojoActionPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(GojoSyncPacket.class, 1)
+                .encoder(GojoSyncPacket::encode)
+                .decoder(GojoSyncPacket::decode)
+                .consumerMainThread(GojoSyncPacket::handle)
+                .add();
         registered = true;
     }
 
     public static void sendAction(String action) {
         CHANNEL.sendToServer(new GojoActionPacket(action));
+    }
+
+    public static void sync(ServerPlayer player) {
+        double normalized = GojoPlayerState.energy(player) / GojoConfig.MAX_CURSED_ENERGY.get() * 100.0;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                new GojoSyncPacket(normalized, GojoPlayerState.infinityActive(player)));
     }
 }
