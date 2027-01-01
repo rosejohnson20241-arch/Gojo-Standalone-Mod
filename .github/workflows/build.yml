@@ -27,6 +27,19 @@ jobs:
           gradle-version: '8.8'
       - name: Build mod
         run: gradle build --no-daemon
+      - name: Dedicated server startup smoke test
+        shell: bash
+        run: |
+          mkdir -p run
+          printf 'eula=true\\n' > run/eula.txt
+          set +e
+          timeout 300s gradle runServer --no-daemon
+          server_status=$?
+          set -e
+          if [ "$server_status" -ne 0 ] && [ "$server_status" -ne 124 ]; then
+            exit "$server_status"
+          fi
+          grep -F "Done (" run/logs/latest.log
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
