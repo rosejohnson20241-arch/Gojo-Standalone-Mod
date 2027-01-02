@@ -92,19 +92,31 @@ public final class GojoVfx {
                 ring(out,m,n,e.position.add(0,1.6,0),0.42*pulse,0.35,0.8,1.0,0.7f);
             }
             case "blue" -> {
-                double radius = 0.25 + Math.min(1.0,t/10.0)*1.15;
-                Vec3 center=e.position.add(e.direction.scale(2.4));
-                ring(out,m,n,center,radius,0.1,0.35,1.0,1.0f);
-                ringTilt(out,m,n,center,radius*0.78,t*0.13,0.15,0.55,1.0,0.95f);
-                ring(out,m,n,center,radius*0.45,0.3,0.75,1.0,0.9f);
+                // A conspicuous, expanding Limitless core with layered orbital arcs.
+                double charge = Math.min(1.0, t / 7.0);
+                double radius = 0.65 + charge * 1.65 + Math.sin(t * 0.55) * 0.10;
+                Vec3 center=e.position.add(e.direction.scale(2.8)).add(0,1.15,0);
+                sphere(out,m,n,center,radius,0.02,0.28,1.0,1.0f);
+                ring(out,m,n,center,radius*1.22,0.05,0.55,1.0,1.0f);
+                ringTilt(out,m,n,center,radius*1.08,t*0.24,0.12,0.78,1.0,1.0f);
+                ringTilt(out,m,n,center,radius*0.92,-t*0.31,0.02,0.30,1.0,1.0f);
+                ringTilt(out,m,n,center,radius*0.70,t*0.18+1.4,0.32,0.9,1.0,0.95f);
+                spiral(out,m,n,center,radius*1.28,t,0.08,0.58,1.0,1.0f);
+                burst(out,m,n,center,radius*1.55,t,0.05,0.48,1.0,28,1.0f);
+                debris(out,m,n,center,t,0.12,0.62,1.0,32,0.45);
             }
             case "red" -> {
-                Vec3 center=e.position.add(e.direction.scale(2.4));
-                double radius=0.3+Math.min(1.0,t/8.0)*1.4;
-                ring(out,m,n,center,radius,1.0,0.16,0.12,1.0f);
-                ringTilt(out,m,n,center,radius*0.8,t*0.16,1.0,0.38,0.12,0.95f);
-                spokes(out,m,n,center,radius,1.0,0.18,0.1);
-                debris(out,m,n,center,t,1.0,0.22,0.12,18,0.85);
+                // Reversal: Red detonates outward as a hot core and expanding pressure rings.
+                Vec3 center=e.position.add(e.direction.scale(3.0)).add(0,1.05,0);
+                double radius=0.75+Math.min(1.0,t/5.0)*2.35;
+                sphere(out,m,n,center,radius*0.58,1.0,0.035,0.015,1.0f);
+                ring(out,m,n,center,radius,1.0,0.08,0.025,1.0f);
+                ringTilt(out,m,n,center,radius*0.88,t*0.23,1.0,0.25,0.04,1.0f);
+                ringTilt(out,m,n,center,radius*0.66,-t*0.19,1.0,0.48,0.12,0.95f);
+                ring(out,m,n,center.add(e.direction.scale(0.2)),radius*1.22,1.0,0.36,0.12,0.95f);
+                spokes(out,m,n,center,radius*1.35,1.0,0.12,0.035);
+                burst(out,m,n,center,radius*1.8,t,1.0,0.20,0.055,36,1.0f);
+                debris(out,m,n,center,t,1.0,0.18,0.06,42,0.9);
             }
             case "purple_charge" -> {
                 Vec3 center=e.position.add(0,1.1,0);
@@ -212,6 +224,36 @@ public final class GojoVfx {
                     Math.min(1.0,blue+0.12),0.85f);
             line(out,m,n,a,b,red*0.8,green*0.8,blue*0.9,0.7f);
             line(out,m,n,b,c,red*0.8,green*0.8,blue*0.9,0.7f);
+        }
+    }
+
+    private static void burst(VertexConsumer out, Matrix4f m, Matrix3f n, Vec3 center,
+                               double radius, double age, double r, double g, double b,
+                               int count, float alpha) {
+        for (int i=0;i<count;i++) {
+            double a=i*Math.PI*2.0/count + (i%3)*0.07;
+            double lift=Math.sin(i*4.13)*0.48;
+            Vec3 dir=new Vec3(Math.cos(a),lift,Math.sin(a)).normalize();
+            double inner=radius*(0.22+0.05*Math.sin(age*0.5+i));
+            double outer=radius*(0.72+0.28*Math.sin(age*0.22+i*1.7));
+            Vec3 start=center.add(dir.scale(inner));
+            Vec3 end=center.add(dir.scale(outer));
+            line(out,m,n,start,end,r,g,b,alpha);
+            Vec3 fork=end.add(dir.scale(0.22+0.08*(i%4)));
+            line(out,m,n,end,fork,Math.min(1,r+0.08),Math.min(1,g+0.12),b,alpha*0.8f);
+        }
+    }
+
+    private static void spiral(VertexConsumer out, Matrix4f m, Matrix3f n, Vec3 center,
+                               double radius, double age, double r, double g, double b, float alpha) {
+        Vec3 previous=null;
+        for(int i=0;i<=96;i++) {
+            double a=i*Math.PI*4.0/96.0 + age*0.16;
+            double y=(i/96.0-0.5)*radius*1.8;
+            double rr=radius*(0.45+0.55*i/96.0);
+            Vec3 point=center.add(Math.cos(a)*rr,y,Math.sin(a)*rr);
+            if(previous!=null) line(out,m,n,previous,point,r,g,b,alpha);
+            previous=point;
         }
     }
 
