@@ -26,9 +26,9 @@ public final class GojoScreenFx {
         switch (technique) {
             case "purple" -> set(0xB58AFF, 13);
             case "purple_charge" -> set(0x7340D8, 5);
-            case "red" -> set(0xFF563F, 5);
+            case "red" -> set(0xFF3A20, 12);
             case "domain" -> set(0x8C4DFF, 12);
-            case "blue" -> set(0x258CFF, 5);
+            case "blue" -> set(0x168BFF, 12);
             default -> { }
         }
     }
@@ -51,15 +51,15 @@ public final class GojoScreenFx {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
         float progress = (float) ticks / Math.max(1, duration);
-        int alpha = Math.min(82, Math.max(0, (int) (progress * progress * 82.0f)));
+        int alpha = Math.min(118, Math.max(0, (int) (progress * progress * 118.0f)));
         GuiGraphics gui = event.getGuiGraphics();
         int width = event.getWindow().getGuiScaledWidth();
         int height = event.getWindow().getGuiScaledHeight();
         int color = (alpha << 24) | (rgb & 0xFFFFFF);
         gui.fill(0, 0, width, height, color);
 
-        // Four restrained edge streaks frame the impact without hiding the crosshair.
-        int edgeAlpha = alpha / 2;
+        // Bright edge streaks reinforce the impact flash.
+        int edgeAlpha = Math.min(150, alpha + 24);
         int edge = (edgeAlpha << 24) | (rgb & 0xFFFFFF);
         gui.fill(0, 0, width, 2, edge);
         gui.fill(0, height - 2, width, height, edge);
